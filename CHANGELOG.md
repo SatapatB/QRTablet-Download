@@ -2,6 +2,15 @@
 
 All notable changes to **JangYod (แจ้งยอด — ยอดเข้าเราแจ้ง)** (formerly *QRTablet / PromptPay Terminal*) are documented in this file.
 
+## [2.7] - 2026-12-31
+
+### Added & Improved
+- **ตรวจสอบและแจ้งเตือนสิทธิ์อ่านแจ้งเตือนตอนเปิดแอป**:
+  - หากเปิดโหมดดักแจ้งเตือนธนาคารไว้แต่สิทธิ์ถูก Android ปิด (เช่น หลังอัปเดตแอปจาก Play Store หรือ APK) แอปจะขึ้น **Popup พร้อมปุ่ม `เปิดสิทธิ์เลย`** และแสดง **แถบสีแดงบนหน้าหลัก (`⚠ สิทธิ์อ่านแจ้งเตือนถูกปิด — แตะเพื่อเปิดใหม่`)** จนกว่าจะเปิดสิทธิ์เรียบร้อย
+  - อัปเกรดการตรวจสิทธิ์เป็น API ทางการ `NotificationManager.isNotificationListenerAccessGranted()` (Android 8.1–16)
+- **Auto-rebind หลังอัปเดตแอป (`MY_PACKAGE_REPLACED`)**:
+  - เพิ่มตัวรับ event หลังอัปเดตแอปใน `BootReceiver` และใช้ `PackageManager` component toggle + `requestRebind()` เพื่อดึงการเชื่อมต่อ `JangYod Listener` กลับอัตโนมัติในกรณีที่สิทธิ์ยังเปิดอยู่แต่ service หลุด
+
 ## [2.6] - 2026-12-30
 
 ### Changed
